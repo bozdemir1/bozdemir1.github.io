@@ -18,30 +18,41 @@ const profileImg = "https://placehold.co/240x240?text=Profil"; // Buraya kendi f
 
 const projects = [
   {
-    title: "Sendapex/Cargomda",
-    desc: "Sendapex/Cargomda için geliştirilen websitesi, admin ve müşteri paneli.",
-    image: "/img/cargomda.png",
-  },
-  {
-    title: "TVekstra",
-    desc: "TVekstra için geliştirilen websitesi.",
-    image: "/img/tvekstra.png",
-  },
-  {
-    title: "ICMS",
-    desc: "ICMS şirketinin geliştirdiği CLOUPLAY ürününün websitesi.",
-    image: "/img/icms-clouplay.png",
+    title: "Screenshotly",
+    desc: "Geliştiriciler için Website Screenshot API.",
+    image: "/img/screenshotly.png",
+    href: "https:/www.screenshotly.net"
   },
   {
     title: "Ersa Mobilya Cila",
     desc: "Ersa Mobilya Cila için geliştirilen websitesi.",
     image: "/img/ersamobilyacila.png",
+    href: "http://www.ersamobilyacila.com"
   },
   {
     title: "Bigs Studios",
     desc: "Mobil oyun stüdyomuz için yaptığımız hybrid-casual bir oyun.",
     image: "/img/zombie.mp4",
+    href: "#"
   },
+  {
+    title: "Sendapex/Cargomda",
+    desc: "Sendapex/Cargomda için geliştirilen websitesi, admin ve müşteri paneli.",
+    image: "/img/cargomda.png",
+    href: "#"
+  },
+  {
+    title: "TVekstra",
+    desc: "TVekstra için geliştirilen websitesi.",
+    image: "/img/tvekstra.png",
+    href: "www.tvekstra.com"
+  },
+  {
+    title: "ICMS",
+    desc: "ICMS şirketinin geliştirdiği CLOUPLAY ürününün websitesi.",
+    image: "/img/icms-clouplay.png",
+    href: "#"
+  }
 ];
 
 const skills = [
@@ -562,6 +573,7 @@ const Home = () => {
                   <p className="text-gray-700 dark:text-gray-400 mb-4">
                     {proj.desc}
                   </p>
+                  <a className="text-indigo-600 font-semibold" href={proj.href}>Link</a>
                 </div>
               </div>
             );
