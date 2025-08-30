@@ -14,7 +14,6 @@ const navLinks = [
   { name: "Hakkımda", href: "#about" },
 ];
 
-const profileImg = "https://placehold.co/240x240?text=Profil"; // Buraya kendi fotoğrafını ekleyebilirsin
 
 const projects = [
   {
@@ -45,12 +44,24 @@ const projects = [
     title: "TVekstra",
     desc: "TVekstra için geliştirilen websitesi.",
     image: "/img/tvekstra.png",
-    href: "www.tvekstra.com"
+    href: "http://www.tvekstra.com"
   },
   {
     title: "ICMS",
     desc: "ICMS şirketinin geliştirdiği CLOUPLAY ürününün websitesi.",
     image: "/img/icms-clouplay.png",
+    href: "#"
+  },
+  {
+    title: "Let him  cook",
+    desc: "İnternette trend olmuş meme üzerine konsept bir alışkanlık takip mobil uygulama.",
+    image: "/img/lethimcook.mp4",
+    href: "#"
+  },
+  {
+    title: "Dibagold",
+    desc: "Kuyumculuk üzerine yönetim paneli de dahil olan tamamen dinamik website, Nextjs,tailwind,prisma,supabase kullanıldı. (Henüz faal değil)",
+    image: "/img/dibagold.png",
     href: "#"
   }
 ];
