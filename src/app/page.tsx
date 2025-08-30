@@ -62,7 +62,7 @@ const projects = [
     title: "Dibagold",
     desc: "Kuyumculuk üzerine yönetim paneli de dahil olan tamamen dinamik website, Nextjs,tailwind,prisma,supabase kullanıldı. (Henüz faal değil)",
     image: "/img/dibagold.png",
-    href: "#"
+    href: "https://dibagold.vercel.app/tr"
   }
 ];
 
