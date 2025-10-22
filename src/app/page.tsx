@@ -20,7 +20,7 @@ const projects = [
     title: "Screenshotly",
     desc: "Geliştiriciler için Website Screenshot API.",
     image: "/img/screenshotly.png",
-    href: "https:/www.screenshotly.net"
+    href: "http:/www.screenshotly.net"
   },
   {
     title: "Ersa Mobilya Cila",
