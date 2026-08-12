@@ -17,51 +17,96 @@ const navLinks = [
 
 const projects = [
   {
+    title: "Yesis Global",
+    desc: "Lojistik operasyonlarını dijitalleştiren web platformu; müşteri paneli ve yönetim paneli. Django, PostgreSQL ve REST API ile geliştirildi.",
+    images: [
+      "/img/yesis-global/web.png",
+      "/img/yesis-global/panel.png",
+    ],
+    href: "#"
+  },
+  {
+    title: "Yesis Mobile",
+    desc: "Yesis Global lojistik platformu için React Native ile geliştirilen mobil uygulama.",
+    images: [
+      "/img/yesis-mobile/yesis-mobile-1.png",
+      "/img/yesis-mobile/yesis-mobile-2.png",
+      "/img/yesis-mobile/yesis-mobile-3.png",
+      "/img/yesis-mobile/yesis-mobile-4.png",
+      "/img/yesis-mobile/yesis-mobile-5.png",
+    ],
+    href: "#"
+  },
+  {
+    title: "Nowlogi Panel",
+    desc: "Lojistik operasyonları için geliştirilen yönetim paneli.",
+    images: ["/img/nowlogi/panel.png"],
+    href: "#"
+  },
+  {
+    title: "Vita Coach",
+    desc: "Sağlık ve fitness odaklı mobil uygulama.",
+    images: [
+      "/img/vita-coach/vita-coach-1.png",
+      "/img/vita-coach/vita-coach-2.png",
+      "/img/vita-coach/vita-coach-3.png",
+      "/img/vita-coach/vita-coach-4.png",
+      "/img/vita-coach/vita-coach-5.png",
+      "/img/vita-coach/vita-coach-6.png",
+      "/img/vita-coach/vita-coach-7.png",
+      "/img/vita-coach/vita-coach-8.png",
+      "/img/vita-coach/vita-coach-9.png",
+      "/img/vita-coach/vita-coach-10.png",
+      "/img/vita-coach/vita-coach-11.png",
+    ],
+    href: "#"
+  },
+  {
     title: "Screenshotly",
     desc: "Geliştiriciler için Website Screenshot API.",
-    image: "/img/screenshotly.png",
+    images: ["/img/screenshotly.png"],
     href: "https://screenshotly.net"
   },
   {
     title: "Ersa Mobilya Cila",
     desc: "Ersa Mobilya Cila için geliştirilen websitesi.",
-    image: "/img/ersamobilyacila.png",
+    images: ["/img/ersamobilyacila.png"],
     href: "http://www.ersamobilyacila.com"
   },
   {
     title: "Bigs Studios",
     desc: "Mobil oyun stüdyomuz için yaptığımız hybrid-casual bir oyun.",
-    image: "/img/zombie.mp4",
+    images: ["/img/zombie.mp4"],
     href: "#"
   },
   {
     title: "Sendapex/Cargomda",
     desc: "Sendapex/Cargomda için geliştirilen websitesi, admin ve müşteri paneli.",
-    image: "/img/cargomda.png",
+    images: ["/img/cargomda.png"],
     href: "#"
   },
   {
     title: "TVekstra",
     desc: "TVekstra için geliştirilen websitesi.",
-    image: "/img/tvekstra.png",
+    images: ["/img/tvekstra.png"],
     href: "http://www.tvekstra.com"
   },
   {
     title: "ICMS",
     desc: "ICMS şirketinin geliştirdiği CLOUPLAY ürününün websitesi.",
-    image: "/img/icms-clouplay.png",
+    images: ["/img/icms-clouplay.png"],
     href: "#"
   },
   {
     title: "Let him  cook",
     desc: "İnternette trend olmuş meme üzerine konsept bir alışkanlık takip mobil uygulama.",
-    image: "/img/lethimcook.mp4",
+    images: ["/img/lethimcook.mp4"],
     href: "#"
   },
   {
     title: "Dibagold",
     desc: "Kuyumculuk üzerine yönetim paneli de dahil olan tamamen dinamik website, Nextjs,tailwind,prisma,supabase kullanıldı. (Henüz faal değil)",
-    image: "/img/dibagold.png",
+    images: ["/img/dibagold.png"],
     href: "https://dibagold.vercel.app/tr"
   }
 ];
@@ -210,6 +255,12 @@ const Home = () => {
     src: string | null;
   }>({ open: false, src: null });
   const videoRef = useRef<HTMLVideoElement>(null);
+  // Çoklu görsel galerisi için state: açık mı, hangi projenin görselleri, kaçıncı görsel
+  const [gallery, setGallery] = useState<{
+    open: boolean;
+    images: string[];
+    index: number;
+  }>({ open: false, images: [], index: 0 });
 
   useEffect(() => {
     // Tema tercihini localStorage'dan al
@@ -251,6 +302,34 @@ const Home = () => {
   }, [theme]);
 
   const toggleTheme = () => setTheme(theme === "light" ? "dark" : "light");
+
+  // Galeri açıkken klavye ile kontrol: ESC kapat, ←/→ gez.
+  useEffect(() => {
+    if (!gallery.open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setGallery({ open: false, images: [], index: 0 });
+      } else if (e.key === "ArrowRight") {
+        setGallery((g) => ({
+          ...g,
+          index: (g.index + 1) % g.images.length,
+        }));
+      } else if (e.key === "ArrowLeft") {
+        setGallery((g) => ({
+          ...g,
+          index: (g.index - 1 + g.images.length) % g.images.length,
+        }));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [gallery.open]);
+
+  const goGallery = (dir: number) =>
+    setGallery((g) => ({
+      ...g,
+      index: (g.index + dir + g.images.length) % g.images.length,
+    }));
 
   // Tüm sayfada smooth scroll
   if (typeof window !== "undefined") {
@@ -607,7 +686,8 @@ const Home = () => {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {projects.map((proj, i) => {
-            const isVideo = proj.image.endsWith(".mp4");
+            const isVideo = proj.images[0].endsWith(".mp4");
+            const hasMultiple = proj.images.length > 1;
             return (
               <div
                 key={i}
@@ -618,7 +698,12 @@ const Home = () => {
                     : "bg-white border border-gray-200")
                 }
                 onClick={() => {
-                  if (isVideo) setVideoModal({ open: true, src: proj.image });
+                  if (isVideo) {
+                    setVideoModal({ open: true, src: proj.images[0] });
+                  } else if (hasMultiple) {
+                    // Çoklu görsel: tıklayınca galeri aç
+                    setGallery({ open: true, images: proj.images, index: 0 });
+                  }
                 }}
               >
                 {isVideo ? (
@@ -626,11 +711,33 @@ const Home = () => {
                     <span className="text-white text-4xl">▶️</span>
                   </div>
                 ) : (
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    className="w-full h-48 object-cover group-hover:opacity-90 transition"
-                  />
+                  <div className="w-full h-48 relative overflow-hidden">
+                    <img
+                      src={proj.images[0]}
+                      alt={proj.title}
+                      className="w-full h-48 object-cover group-hover:opacity-90 transition"
+                    />
+                    {/* Çoklu görsel varsa köşede sayaç rozeti */}
+                    {hasMultiple && (
+                      <span className="absolute top-2 right-2 bg-black/70 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm flex items-center gap-1">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="w-3.5 h-3.5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={2}
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M4 5h16M4 5v14a1 1 0 001 1h14a1 1 0 001-1V5M4 5l2-2h12l2 2M9 11h6"
+                          />
+                        </svg>
+                        {proj.images.length}
+                      </span>
+                    )}
+                  </div>
                 )}
                 <div className="p-6">
                   <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">
@@ -657,7 +764,7 @@ const Home = () => {
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        setVideoModal({ open: true, src: proj.image });
+                        setVideoModal({ open: true, src: proj.images[0] });
                       }}
                       className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2 rounded-lg shadow-sm hover:shadow-md transition text-sm"
                     >
@@ -691,6 +798,64 @@ const Home = () => {
                 className="w-full rounded-lg"
                 style={{ maxHeight: "60vh" }}
               />
+            </div>
+          </div>
+        )}
+
+        {/* Görsel Galerisi Modal'ı — çoklu görsel olan projeler için */}
+        {gallery.open && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+            onClick={() => setGallery({ open: false, images: [], index: 0 })}
+          >
+            <div
+              className="relative max-w-4xl w-full flex flex-col items-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Kapat */}
+              <button
+                className="absolute -top-2 right-0 text-3xl text-white hover:text-red-400 transition z-10"
+                onClick={() => setGallery({ open: false, images: [], index: 0 })}
+                aria-label="Kapat"
+              >
+                ×
+              </button>
+
+              {/* Önceki */}
+              {gallery.images.length > 1 && (
+                <button
+                  className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-12 bg-white/15 hover:bg-white/30 text-white rounded-full w-11 h-11 flex items-center justify-center text-2xl backdrop-blur-sm transition"
+                  onClick={() => goGallery(-1)}
+                  aria-label="Önceki"
+                >
+                  ‹
+                </button>
+              )}
+
+              {/* Görsel */}
+              <img
+                src={gallery.images[gallery.index]}
+                alt={`Görsel ${gallery.index + 1}`}
+                className="max-h-[80vh] max-w-full rounded-lg shadow-2xl object-contain"
+              />
+
+              {/* Sonraki */}
+              {gallery.images.length > 1 && (
+                <button
+                  className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-12 bg-white/15 hover:bg-white/30 text-white rounded-full w-11 h-11 flex items-center justify-center text-2xl backdrop-blur-sm transition"
+                  onClick={() => goGallery(1)}
+                  aria-label="Sonraki"
+                >
+                  ›
+                </button>
+              )}
+
+              {/* Sayaç: 2 / 5 */}
+              {gallery.images.length > 1 && (
+                <span className="mt-4 text-white/80 text-sm font-medium">
+                  {gallery.index + 1} / {gallery.images.length}
+                </span>
+              )}
             </div>
           </div>
         )}
