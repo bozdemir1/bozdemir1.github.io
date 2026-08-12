@@ -20,8 +20,8 @@ const projects = [
     title: "Yesis Global",
     desc: "Lojistik operasyonlarını dijitalleştiren web platformu; müşteri paneli ve yönetim paneli. Django, PostgreSQL ve REST API ile geliştirildi.",
     images: [
-      "/img/yesis-global/web.png",
-      "/img/yesis-global/panel.png",
+      "/img/yesis-global/web.webp",
+      "/img/yesis-global/panel.webp",
     ],
     href: "https://yesisglobal.com"
   },
@@ -29,11 +29,11 @@ const projects = [
     title: "Yesis Mobile",
     desc: "Yesis Global lojistik platformu için React Native ile geliştirilen mobil uygulama.",
     images: [
-      "/img/yesis-mobile/yesis-mobile-1.png",
-      "/img/yesis-mobile/yesis-mobile-2.png",
-      "/img/yesis-mobile/yesis-mobile-3.png",
-      "/img/yesis-mobile/yesis-mobile-4.png",
-      "/img/yesis-mobile/yesis-mobile-5.png",
+      "/img/yesis-mobile/yesis-mobile-1.webp",
+      "/img/yesis-mobile/yesis-mobile-2.webp",
+      "/img/yesis-mobile/yesis-mobile-3.webp",
+      "/img/yesis-mobile/yesis-mobile-4.webp",
+      "/img/yesis-mobile/yesis-mobile-5.webp",
     ],
     href: "#",
     status: "dev"
@@ -41,24 +41,24 @@ const projects = [
   {
     title: "Nowlogi Panel",
     desc: "Bir kargo şirketi için geliştirilen lojistik yönetim web paneli.",
-    images: ["/img/nowlogi/panel.png"],
+    images: ["/img/nowlogi/panel.webp"],
     href: "https://panel.nowlogi.com"
   },
   {
     title: "Vita Coach",
     desc: "Fitness, sağlık ve spor odaklı kişisel mobil uygulama projem.",
     images: [
-      "/img/vita-coach/vita-coach-7.png",
-      "/img/vita-coach/vita-coach-1.png",
-      "/img/vita-coach/vita-coach-2.png",
-      "/img/vita-coach/vita-coach-3.png",
-      "/img/vita-coach/vita-coach-4.png",
-      "/img/vita-coach/vita-coach-5.png",
-      "/img/vita-coach/vita-coach-6.png",
-      "/img/vita-coach/vita-coach-8.png",
-      "/img/vita-coach/vita-coach-9.png",
-      "/img/vita-coach/vita-coach-10.png",
-      "/img/vita-coach/vita-coach-11.png",
+      "/img/vita-coach/vita-coach-7.webp",
+      "/img/vita-coach/vita-coach-1.webp",
+      "/img/vita-coach/vita-coach-2.webp",
+      "/img/vita-coach/vita-coach-3.webp",
+      "/img/vita-coach/vita-coach-4.webp",
+      "/img/vita-coach/vita-coach-5.webp",
+      "/img/vita-coach/vita-coach-6.webp",
+      "/img/vita-coach/vita-coach-8.webp",
+      "/img/vita-coach/vita-coach-9.webp",
+      "/img/vita-coach/vita-coach-10.webp",
+      "/img/vita-coach/vita-coach-11.webp",
     ],
     href: "#",
     status: "dev"
@@ -66,13 +66,13 @@ const projects = [
   {
     title: "Screenshotly",
     desc: "Geliştiriciler için Website Screenshot API.",
-    images: ["/img/screenshotly.png"],
+    images: ["/img/screenshotly.webp"],
     href: "https://screenshotly.net"
   },
   {
     title: "Ersa Mobilya Cila",
     desc: "Ersa Mobilya Cila için geliştirilen websitesi.",
-    images: ["/img/ersamobilyacila.png"],
+    images: ["/img/ersamobilyacila.webp"],
     href: "http://www.ersamobilyacila.com"
   },
   {
@@ -84,19 +84,19 @@ const projects = [
   {
     title: "Sendapex/Cargomda",
     desc: "Sendapex/Cargomda için geliştirilen websitesi, admin ve müşteri paneli.",
-    images: ["/img/cargomda.png"],
+    images: ["/img/cargomda.webp"],
     href: "#"
   },
   {
     title: "TVekstra",
     desc: "TVekstra için geliştirilen websitesi.",
-    images: ["/img/tvekstra.png"],
+    images: ["/img/tvekstra.webp"],
     href: "http://www.tvekstra.com"
   },
   {
     title: "ICMS",
     desc: "ICMS şirketinin geliştirdiği CLOUPLAY ürününün websitesi.",
-    images: ["/img/icms-clouplay.png"],
+    images: ["/img/icms-clouplay.webp"],
     href: "#"
   },
   {
@@ -108,7 +108,7 @@ const projects = [
   {
     title: "Dibagold",
     desc: "Kuyumculuk üzerine yönetim paneli de dahil olan tamamen dinamik website, Nextjs,tailwind,prisma,supabase kullanıldı. (Henüz faal değil)",
-    images: ["/img/dibagold.png"],
+    images: ["/img/dibagold.webp"],
     href: "https://dibagold.vercel.app/tr"
   }
 ];
