@@ -39,13 +39,13 @@ const projects = [
   },
   {
     title: "Nowlogi Panel",
-    desc: "Lojistik operasyonları için geliştirilen yönetim paneli.",
+    desc: "Bir kargo şirketi için geliştirilen lojistik yönetim web paneli.",
     images: ["/img/nowlogi/panel.png"],
     href: "#"
   },
   {
     title: "Vita Coach",
-    desc: "Sağlık ve fitness odaklı mobil uygulama.",
+    desc: "Fitness, sağlık ve spor odaklı kişisel mobil uygulama projem.",
     images: [
       "/img/vita-coach/vita-coach-1.png",
       "/img/vita-coach/vita-coach-2.png",
