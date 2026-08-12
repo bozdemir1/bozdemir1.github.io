@@ -23,7 +23,7 @@ const projects = [
       "/img/yesis-global/web.png",
       "/img/yesis-global/panel.png",
     ],
-    href: "#"
+    href: "https://yesisglobal.com"
   },
   {
     title: "Yesis Mobile",
@@ -35,31 +35,33 @@ const projects = [
       "/img/yesis-mobile/yesis-mobile-4.png",
       "/img/yesis-mobile/yesis-mobile-5.png",
     ],
-    href: "#"
+    href: "#",
+    status: "dev"
   },
   {
     title: "Nowlogi Panel",
     desc: "Bir kargo şirketi için geliştirilen lojistik yönetim web paneli.",
     images: ["/img/nowlogi/panel.png"],
-    href: "#"
+    href: "https://panel.nowlogi.com"
   },
   {
     title: "Vita Coach",
     desc: "Fitness, sağlık ve spor odaklı kişisel mobil uygulama projem.",
     images: [
+      "/img/vita-coach/vita-coach-7.png",
       "/img/vita-coach/vita-coach-1.png",
       "/img/vita-coach/vita-coach-2.png",
       "/img/vita-coach/vita-coach-3.png",
       "/img/vita-coach/vita-coach-4.png",
       "/img/vita-coach/vita-coach-5.png",
       "/img/vita-coach/vita-coach-6.png",
-      "/img/vita-coach/vita-coach-7.png",
       "/img/vita-coach/vita-coach-8.png",
       "/img/vita-coach/vita-coach-9.png",
       "/img/vita-coach/vita-coach-10.png",
       "/img/vita-coach/vita-coach-11.png",
     ],
-    href: "#"
+    href: "#",
+    status: "dev"
   },
   {
     title: "Screenshotly",
@@ -717,6 +719,13 @@ const Home = () => {
                       alt={proj.title}
                       className="w-full h-48 object-cover group-hover:opacity-90 transition"
                     />
+                    {/* "Geliştirme devam ediyor" rozeti — sol üst */}
+                    {proj.status === "dev" && (
+                      <span className="absolute top-2 left-2 bg-amber-500/95 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm flex items-center gap-1 shadow-sm">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                        Geliştirme devam ediyor
+                      </span>
+                    )}
                     {/* Çoklu görsel varsa köşede sayaç rozeti */}
                     {hasMultiple && (
                       <span className="absolute top-2 right-2 bg-black/70 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm flex items-center gap-1">
