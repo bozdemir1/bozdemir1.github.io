@@ -20,7 +20,7 @@ const projects = [
     title: "Screenshotly",
     desc: "Geliştiriciler için Website Screenshot API.",
     image: "/img/screenshotly.png",
-    href: "http:/www.screenshotly.net"
+    href: "https://screenshotly.net"
   },
   {
     title: "Ersa Mobilya Cila",
@@ -68,49 +68,101 @@ const projects = [
 
 const skills = [
   "React",
-  "Next.js",
-  "Tailwind CSS",
+  "Vue",
   "TypeScript",
-  "JavaScript",
-  "Figma",
-  "Node.js",
+  "Next.js",
+  "Nuxt",
+  "Tailwind CSS",
+  "Django",
+  "PostgreSQL",
 ];
 
-const companies = ["Sendapex/Cargomda", "Bigs Studios", "TVekstra", "ICMS"];
+const companies = [
+  "Yesis Global",
+  "Sendapex",
+  "Bigs Studios",
+  "TVekstra",
+  "ICMS",
+];
 const experienceDetails = [
   <div>
     <h4 className="font-bold text-lg mb-1">
-      Front-end Developer @ Sendapex/Cargomda
+      Full-Stack Developer &amp; Co-Founder @ Yesis Global
     </h4>
-    <ul className="list-disc list-inside text-gray-700 dark:text-gray-200">
+    <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+      12.2025 - Devam Ediyor
+    </p>
+    <ul className="list-disc list-inside text-gray-700 dark:text-gray-200 space-y-1">
       <li>
-        Muhasebe, iç talep, iş akışı ve destek sistemi modüllerinin
-        arayüzlerinin geliştirilmesi
+        Lojistik operasyonlarını dijitalleştirmek amacıyla müşteri ve yönetim
+        panellerinden oluşan web tabanlı platformun geliştirilmesi.
+      </li>
+      <li>
+        Sevkiyat oluşturma, takip, fiyatlandırma, etiket ve proforma
+        süreçlerinin uçtan uca geliştirilmesi.
+      </li>
+      <li>
+        Django, PostgreSQL ve REST API kullanılarak backend servislerinin ve
+        veri modellerinin geliştirilmesi.
+      </li>
+      <li>
+        Üçüncü parti lojistik servisleriyle API entegrasyonları ve OAuth
+        tabanlı entegrasyon süreçleri.
+      </li>
+      <li>
+        React Native mobil uygulaması için API altyapısının oluşturulması ve
+        mobil ürün geliştirme süreci.
+      </li>
+      <li>
+        Linux VPS, Nginx, Gunicorn, Docker ve SSL ile production ve sandbox
+        ortamlarının kurulumu ve yönetimi.
+      </li>
+    </ul>
+  </div>,
+  <div>
+    <h4 className="font-bold text-lg mb-1">Frontend Developer @ Sendapex</h4>
+    <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+      01.2023 - 10.2024
+    </p>
+    <ul className="list-disc list-inside text-gray-700 dark:text-gray-200 space-y-1">
+      <li>
+        Muhasebe, iç talep, iş akışı ve destek sistemi modüllerinin arayüzlerinin
+        geliştirilmesi.
       </li>
       <li>Maliyet, fiyat ve prim yönetimi modülleri için arayüz geliştirme.</li>
+      <li>
+        Sevkiyat hazırlama, izleme ve acente yönetimi için arayüz geliştirme.
+      </li>
       <li>
         Gümrük işlemleri otomasyonu ve raporlama modülleri için arayüz
         geliştirme.
       </li>
+      <li>Operasyonel süreçlerin analizi, iyileştirilmesi ve geliştirilmesi.</li>
       <li>
-        Operasyonel süreçlerin analizi, iyileştirilmesi ve geliştirilmesi.
+        Mevcut sistem arayüzünün yenilenmesi ve modern teknolojilere geçiş.
       </li>
     </ul>
   </div>,
   <div>
     <h4 className="font-bold text-lg mb-1">
-      Game Developer/UI-UX @ Bigs Studios
+      Game Developer &amp; Co-Founder @ Bigs Studios
     </h4>
-    <ul className="list-disc list-inside text-gray-700 dark:text-gray-200">
-      <li>Hyper-casual ve hybrid-casual oyunların geliştirilmesi .</li>
+    <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+      09.2020 - 06.2023
+    </p>
+    <ul className="list-disc list-inside text-gray-700 dark:text-gray-200 space-y-1">
+      <li>Hyper-casual ve hybrid-casual oyunların geliştirilmesi.</li>
       <li>Oyunlarda UI ve UX geliştirme.</li>
-      <li>Pazarlama operasyonları faaliyetleri</li>
-      <li>Oyunlara reklam API entegrasyonları yapma</li>
+      <li>Pazarlama operasyonları faaliyetleri.</li>
+      <li>Oyunlara reklam API entegrasyonları yapma.</li>
     </ul>
   </div>,
   <div>
     <h4 className="font-bold text-lg mb-1">Frontend Developer @ TVekstra</h4>
-    <ul className="list-disc list-inside text-gray-700 dark:text-gray-200">
+    <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+      08.2019 - 09.2020
+    </p>
+    <ul className="list-disc list-inside text-gray-700 dark:text-gray-200 space-y-1">
       <li>
         Adreslenebilir TV projelerinde ihtiyaç duyulan arayüzlerin
         geliştirilmesi.
@@ -120,7 +172,10 @@ const experienceDetails = [
   </div>,
   <div>
     <h4 className="font-bold text-lg mb-1">Frontend Developer @ ICMS</h4>
-    <ul className="list-disc list-inside text-gray-700 dark:text-gray-200">
+    <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+      11.2018 - 07.2019
+    </p>
+    <ul className="list-disc list-inside text-gray-700 dark:text-gray-200 space-y-1">
       <li>Tüm uygulamalar için önyüz tasarımlarının yapılması.</li>
       <li>
         Bir video paylaşım platformu için eksik arayüz iyileştirmelerinin
@@ -134,7 +189,7 @@ const experienceDetails = [
         Vanilla JS kullanılarak Smart TV'ler için HBB TV uyumlu bir istemci ve
         EPG uygulamasının geliştirilmesi.
       </li>
-      <li>D-Smart Go projesinin arayüz geliştirmesine yardımcı olmak</li>
+      <li>D-Smart Go projesinin arayüz geliştirmesine yardımcı olmak.</li>
       <li>
         TV8.5 ve TV8 INT için Smart TV'lerde bölgesel hedefleme, interaktif
         reklam tasarımı ve reyting ölçümü için özel bir web uygulamasının
@@ -584,7 +639,31 @@ const Home = () => {
                   <p className="text-gray-700 dark:text-gray-400 mb-4">
                     {proj.desc}
                   </p>
-                  <a className="text-indigo-600 font-semibold" href={proj.href}>Link</a>
+                  {/* Buton kuralları:
+                      - Geçerli dış linki varsa: "Görüntüle" butonu yeni sekmede açar.
+                      - Video kartıysa: "Görüntüle" butonu video modal'ını açar.
+                      - Sendapex/Cargomda ve ICMS gibi linki olmayan statik kartlarda buton gösterilmez. */}
+                  {proj.href.startsWith("http") ? (
+                    <a
+                      href={proj.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2 rounded-lg shadow-sm hover:shadow-md transition text-sm"
+                    >
+                      Görüntüle
+                    </a>
+                  ) : isVideo ? (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setVideoModal({ open: true, src: proj.image });
+                      }}
+                      className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2 rounded-lg shadow-sm hover:shadow-md transition text-sm"
+                    >
+                      Görüntüle
+                    </button>
+                  ) : null}
                 </div>
               </div>
             );
@@ -628,11 +707,15 @@ const Home = () => {
               Ben <span className="text-indigo-600">Kimim</span>
             </h2>
             <p className="text-lg text-gray-700 dark:text-gray-300 mb-4">
-              Arayüz geliştirme alanında dört yıldan fazla deneyime sahibim.
+              6+ yıllık arayüz geliştirme deneyimine sahibim.
             </p>
-            <p>
-              Performans odaklı ve ölçeklenebilir arayüzler tasarlarken
-              kullanıcı deneyimini ön planda tutuyorum.
+            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+              Vue, React ve TypeScript ile performanslı, ölçeklenebilir ve
+              kullanıcı odaklı web uygulamaları geliştiriyorum. .NET MVC, Django
+              ve REST API entegrasyonları konusunda deneyimliyim; lojistik, medya,
+              oyun ve SaaS alanlarında farklı projelerde görev alarak hem mevcut
+              sistemlerin modernizasyonu hem de yeni ürünlerin geliştirilmesi
+              süreçlerinde rol aldım.
             </p>
             <div>
               <h3 className="font-semibold mb-2 text-gray-800 dark:text-gray-200">
@@ -640,25 +723,31 @@ const Home = () => {
               </h3>
               <div className="flex flex-wrap gap-2">
                 <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
-                  React/Vue
+                  React / Vue
                 </span>
                 <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
-                  Next.js
-                </span>
-                <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
-                  Tailwind
+                  Next.js / Nuxt
                 </span>
                 <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
                   TypeScript
                 </span>
                 <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
-                  Asp.net MVC
+                  Tailwind
                 </span>
                 <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
-                  Bootstrap
+                  Django
+                </span>
+                <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
+                  ASP.NET MVC
                 </span>
                 <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
                   PostgreSQL
+                </span>
+                <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
+                  Docker
+                </span>
+                <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
+                  React Native
                 </span>
               </div>
             </div>
@@ -716,25 +805,15 @@ const Home = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div>
               <h3 className="font-semibold mb-2 text-gray-800 dark:text-gray-200">
-                Web Design
-              </h3>
-              <ul className="text-gray-600 dark:text-gray-300 text-base list-disc list-inside">
-                <li>UI/UX Design</li>
-                <li>Responsive Design</li>
-                <li>Wireframing</li>
-                <li>User Research</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold mb-2 text-gray-800 dark:text-gray-200">
                 Frontend
               </h3>
               <ul className="text-gray-600 dark:text-gray-300 text-base list-disc list-inside">
                 <li>React</li>
-                <li>Next.js</li>
+                <li>Vue</li>
+                <li>Next.js / Nuxt</li>
                 <li>TypeScript</li>
                 <li>Tailwind CSS</li>
-                <li>JavaScript</li>
+                <li>Bootstrap</li>
               </ul>
             </div>
             <div>
@@ -742,18 +821,33 @@ const Home = () => {
                 Backend
               </h3>
               <ul className="text-gray-600 dark:text-gray-300 text-base list-disc list-inside">
+                <li>Django / Python</li>
+                <li>ASP.NET MVC</li>
                 <li>PostgreSQL</li>
-                <li>Vercel</li>
+                <li>REST API</li>
               </ul>
             </div>
             <div>
               <h3 className="font-semibold mb-2 text-gray-800 dark:text-gray-200">
-                Soft Skills
+                Mobil &amp; DevOps
               </h3>
               <ul className="text-gray-600 dark:text-gray-300 text-base list-disc list-inside">
-                <li>İletişim</li>
-                <li>Takım Çalışması</li>
-                <li>Problem Çözme</li>
+                <li>React Native</li>
+                <li>Docker</li>
+                <li>Nginx</li>
+                <li>Linux</li>
+                <li>Git</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-2 text-gray-800 dark:text-gray-200">
+                Oyun &amp; Tasarım
+              </h3>
+              <ul className="text-gray-600 dark:text-gray-300 text-base list-disc list-inside">
+                <li>Unity / C#</li>
+                <li>Firebase</li>
+                <li>Illustrator</li>
+                <li>UI/UX Design</li>
               </ul>
             </div>
           </div>
