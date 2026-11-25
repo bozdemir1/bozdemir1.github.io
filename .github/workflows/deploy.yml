@@ -1,0 +1,30 @@
+name: Deploy to bzd-vps
+
+# salihbozdemir.com — main'e her itileşmede sunucuda derlenip servis yeniden başlar.
+# Sunucu tarafı: ~/apps/deploy/deploy-personal-site (SSH anahtarı yalnız bu komutu çalıştırabilir).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-personal-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Dağıtım anahtarını yükle
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+      - name: Dağıt
+        run: |
+          ssh -n -i ~/.ssh/deploy_key -p 2224 \
+            -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 \
+            bozdemir@178.105.61.137 "deploy personal-site"
